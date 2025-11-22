@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Top 50 películas</title>
+</head>
+<body>
+    <h1>Top 50 películas mejor valoradas</h1>
+    <p>Solo se consideran películas con al menos 50 valoraciones.</p>
+
+    <p><a href="/">Volver al inicio</a></p>
+
+    <table border="1" cellspacing="0" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Posición</th>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Géneros</th>
+                <th>Media rating</th>
+                <th>Nº valoraciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in movies %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><a href="/movies/{{ m.movie_id }}">{{ m.title }}</a></td>
+                <td>{{ m.year or "" }}</td>
+                <td>{{ m.genres }}</td>
+                <td>{{ "%.2f"|format(m.avg_rating) }}</td>
+                <td>{{ m.num_ratings }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

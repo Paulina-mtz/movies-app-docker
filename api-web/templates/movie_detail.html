@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }} - Detalle</title>
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+
+    <p><strong>Año:</strong> {{ movie.year or "Desconocido" }}</p>
+    <p><strong>Géneros:</strong> {{ movie.genres }}</p>
+    <p><strong>Media de rating:</strong> {{ "%.2f"|format(movie.avg_rating) }}</p>
+    <p><strong>Número de valoraciones:</strong> {{ movie.num_ratings }}</p>
+
+    <h2>Recomendaciones similares</h2>
+    {% if recommendations %}
+        <ul>
+        {% for r in recommendations %}
+            <li>
+                <a href="/movies/{{ r.movie_id }}">{{ r.title }}</a>
+                ({{ r.year or "" }}) -
+                {{ "%.2f"|format(r.avg_rating) }} ⭐
+                [{{ r.num_ratings }} valoraciones]
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay recomendaciones disponibles en este momento.</p>
+    {% endif %}
+
+    <p><a href="/movies">Volver al listado</a> | <a href="/">Volver al inicio</a></p>
+</body>
+</html>

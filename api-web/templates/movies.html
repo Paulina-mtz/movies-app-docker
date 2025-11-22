@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de películas</title>
+</head>
+<body>
+    <h1>Listado de películas</h1>
+    <p>Mostrando hasta 100 películas ordenadas por número de valoraciones.</p>
+
+    <p><a href="/">Volver al inicio</a></p>
+
+    <table border="1" cellspacing="0" cellpadding="4">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Géneros</th>
+                <th>Media rating</th>
+                <th>Nº valoraciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in movies %}
+            <tr>
+                <td>{{ m.movie_id }}</td>
+                <td><a href="/movies/{{ m.movie_id }}">{{ m.title }}</a></td>
+                <td>{{ m.year or "" }}</td>
+                <td>{{ m.genres }}</td>
+                <td>{{ "%.2f"|format(m.avg_rating) }}</td>
+                <td>{{ m.num_ratings }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
